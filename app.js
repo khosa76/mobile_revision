@@ -9,7 +9,7 @@ const paths = {
 };
 const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
-const subjects=['All subjects','History','Culture','Governance','Quantitative Aptitude'];
+const subjects=['All subjects','History','Culture','Governance','Quantitative Aptitude','History & Culture'];
 const modes=['All questions','Bookmarked','Missed','Unseen'];
 const levels=['Medium & Hard','Medium','Hard'];
 const key='recall-punjab-v1';
@@ -25,7 +25,7 @@ function matches(q,mode=state.mode){
   return [true,state.saved[q.id],state.answers[q.id]==='wrong',!state.answers[q.id]][mode];
 }
 function filter(keep=false){
-  queue=bank.filter(q=>(!state.subject||q.s===state.subject)&&(!state.level||q.d===levels[state.level])&&matches(q));
+  queue=bank.filter(q=>(!state.subject||(state.subject===5?(q.s===1||q.s===2):q.s===state.subject))&&(!state.level||q.d===levels[state.level])&&matches(q));
   const found=keep?queue.findIndex(q=>q.id===state.id):-1;
   go(Math.max(0,found));
 }
