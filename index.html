@@ -1,0 +1,33 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5ee">
+<title>Recall · Punjab revision</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="questions.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><img src="mark.svg" width="36" height="36" alt=""><strong>Recall</strong>
+<button id="language" aria-label="Switch question language">ਪੰਜਾਬੀ</button>
+<button id="stats" aria-label="Your progress" data-icon="chart"></button></header>
+<main>
+<div class="tools"><button id="position" aria-label="Jump to question"></button><button id="filters" data-icon="filter">Filters</button></div>
+<progress value="0" max="1" aria-label="Position in practice"></progress>
+<article>
+<div class="scene"><div id="level"></div><h2 id="subject"></h2></div>
+<section>
+<div class="meta"><span id="number"></span><button id="save" aria-label="Bookmark question" data-icon="save"></button></div>
+<h1 id="prompt" tabindex="-1"></h1>
+<div id="options"></div>
+<div id="feedback" role="status"></div>
+</section>
+</article>
+<div id="empty" hidden><h2>No matching questions</h2><p>Change your filters or return to all questions.</p><button id="all">All questions</button></div>
+<nav><button id="back" aria-label="Previous question" data-icon="left"></button><button id="reveal" data-icon="eye">Reveal</button><button id="next">Next</button></nav>
+</main>
+<dialog><div class="line"><h2 id="title"></h2><button id="close" aria-label="Close" data-icon="close"></button></div><div id="panel"></div></dialog>
+</body></html>
