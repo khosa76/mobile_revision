@@ -1,4 +1,4 @@
-﻿*{box-sizing:border-box}
+﻿*{box-sizing:border-box;touch-action:manipulation}
 :root{--ink:#183932;--green:#106457;--line:#dce2db;--paper:#f6f5ee;color:var(--ink);background:var(--paper);font:16px system-ui,sans-serif}
 body{max-width:660px;margin:auto;padding:0 16px}
 header,.tools,.meta,.line,nav,button{display:flex;align-items:center;gap:10px}
