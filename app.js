@@ -1,4 +1,4 @@
-﻿const $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
 const paths = {
   chart:'M5 20V11M12 20V4M19 20V8',
   filter:'M3 7H7M11 7H21M3 17H13M17 17H21M7 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
@@ -51,11 +51,7 @@ function draw(){
   if(!current) return persist();
   const q=current, shown=pick!==null;
   const local=pair=>pair[state.lang]||pair[1-state.lang];
-  $('level').textContent=q.d;
-  $('level').classList.toggle('hard',q.d==='Hard');
-  $('subject').textContent=subjects[q.s];
-  $('subject').classList.toggle('long',q.s===4);
-  $('number').textContent='Question ID · '+q.id;
+  $('number').textContent=subjects[q.s]+' · '+q.d+' · #'+q.id;
   $('save').setAttribute('aria-pressed',!!state.saved[q.id]);
   $('prompt').textContent=local(q.q);
   $('prompt').lang=$('options').lang=state.lang?'pa':'en';
